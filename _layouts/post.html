@@ -20,7 +20,7 @@
 <body>
   <header class="bar" id="top">
     <a href="{{ '/' | relative_url }}">← {{ site.title | escape }}</a>
-    <span class="tocbtn" aria-hidden="true">reading · state <b id="st">s0</b>/<span id="sn">s0</span></span>
+    <span class="tocbtn" aria-hidden="true">state <b id="st">s0</b>/<span id="sn">s0</span></span>
     <i class="prog" id="pg" aria-hidden="true"></i>
   </header>
   <main>
@@ -36,11 +36,6 @@
     <div class="wrap">
       <article id="ar">
         {{ content }}
-        <footer class="end">
-          <a href="{{ '/' | relative_url }}#notes">← Back to the ring</a>
-          {% if page.next %}<a href="{{ page.next.url | relative_url }}">Next: {{ page.next.title | escape }} →</a>
-          {% elsif page.previous %}<a href="{{ page.previous.url | relative_url }}">Previous: {{ page.previous.title | escape }} →</a>{% endif %}
-        </footer>
       </article>
       <nav class="states" id="toc" aria-label="Sections"><div class="h">Sections</div><svg id="nv" role="presentation"></svg></nav>
     </div>
