@@ -1,0 +1,11 @@
+@font-face{font-family:"Instrument";src:url(instrument.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.serif{font-family:"Instrument",ui-serif,Georgia,serif;font-weight:400}
+.sans{font-family:"Archivo",system-ui,sans-serif}
+.mono{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

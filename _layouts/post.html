@@ -4,11 +4,13 @@
 <html lang="{{ page.lang | default: site.lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
   {% seo %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/homepage/reading.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script defer src="{{ '/assets/homepage/reading.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/ring/base.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/ring/post.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/ring/post.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% if page.math %}
     {% include origin-type.html %}
     <script defer src="{{ '/assets/js/data/mathjax.js' | relative_url }}"></script>
@@ -16,37 +18,32 @@
   {% endif %}
 </head>
 <body>
-  <header class="masthead" id="top" tabindex="-1">
-    <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-    <nav aria-label="Blog">
-      <a class="return-button arrow-control" href="{{ '/#writing' | relative_url }}" aria-label="Return to Writing"><span class="arrow-icon" aria-hidden="true"></span></a>
-    </nav>
+  <header class="bar" id="top">
+    <a href="{{ '/' | relative_url }}">← {{ site.title | escape }}</a>
+    <span class="tocbtn" aria-hidden="true">reading · state <b id="st">s0</b>/<span id="sn">s0</span></span>
+    <i class="prog" id="pg" aria-hidden="true"></i>
   </header>
   <main>
-    <article class="article" aria-labelledby="article-title">
-      <header class="lede">
-        <div class="lede-inner">
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
-          <h1 id="article-title">{{ page.title | escape }}</h1>
-        </div>
-        <div class="spectrum" aria-hidden="true"></div>
-      </header>
-      <div class="reading-layout">
-        {% if site.toc and page.toc %}
-          <nav class="toc" aria-labelledby="toc-title" hidden>
-            <h2 id="toc-title">Contents</h2>
-            <ol></ol>
-          </nav>
-        {% endif %}
-        <div class="essay">
-          {{ content
-            | replace: '<div class="highlight"><pre class="highlight"><code', '<div class="highlight"><code'
-            | replace: '</code></pre></div>', '</code></div>'
-          }}
-        </div>
+    <section class="lede" aria-labelledby="article-title">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="kick">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
+        {% if page.categories.size > 0 %}<span>{{ page.categories | join: ' · ' }}</span>{% endif %}
+        <b id="rt"></b>
       </div>
-    </article>
+      <h1 id="article-title">{{ page.title | escape }}</h1>
+    </section>
+    <div class="wrap">
+      <article id="ar">
+        {{ content }}
+        <footer class="end">
+          <a href="{{ '/' | relative_url }}#notes">← Back to the ring</a>
+          {% if page.next %}<a href="{{ page.next.url | relative_url }}">Next: {{ page.next.title | escape }} →</a>
+          {% elsif page.previous %}<a href="{{ page.previous.url | relative_url }}">Previous: {{ page.previous.title | escape }} →</a>{% endif %}
+        </footer>
+      </article>
+      <nav class="states" id="toc" aria-label="Sections"><div class="h">Sections</div><svg id="nv" role="presentation"></svg></nav>
+    </div>
   </main>
-  <a class="back-to-top arrow-control" href="#top" aria-label="Back to top" hidden><span class="arrow-icon" aria-hidden="true"></span></a>
 </body>
 </html>

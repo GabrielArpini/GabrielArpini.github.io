@@ -1,107 +1,126 @@
 ---
 layout: null
-title: Translate the Sorcery
-description: Writing on AI inference, with studies in language, flight, and Edward Hopper’s Nighthawks.
+title: Gabriel Arpini
+description: I like to solve engineering problems, and sometimes I write about them.
 ---
 <!doctype html>
 <html lang="{{ site.lang }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  {% seo %}
-  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/homepage/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script defer src="{{ '/assets/homepage/land.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/homepage/three.min.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/homepage/model.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/homepage/canvas-flight.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/homepage/airframe.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/homepage/home.js' | relative_url }}"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+{% seo %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/ring/base.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/ring/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>
+window.SITE = { posts: [
+{%- assign writing = site.posts | where_exp: 'post', 'post.hidden != true' -%}
+{%- for post in writing %}
+  { t: {{ post.title | jsonify }}, d: {{ post.date | date: '%Y-%m-%d' | jsonify }}, c: {{ post.categories | last | default: 'Notes' | jsonify }}, u: {{ post.url | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+] };
+</script>
+<script defer src="{{ '/assets/ring/three.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/ring/checker.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/ring/machines.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/ring/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
-<body>
-  <a class="skip-link" href="#about">Skip to content</a>
-  <header class="mast">
-    <span class="signature">Gabriel Arpini</span>
-    <nav aria-label="Blog">
-      <a href="#writing">Writing</a>
-    </nav>
-    <div class="meter" aria-hidden="true"></div>
+<body class="mono">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"><i></i><b></b></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<header class="rail" aria-label="Checker status">
+  <span class="id">GA<em> / </em><span>Orbital </span>checker</span>
+  <span class="st"><i class="dot"></i><b id="r-phase">BOOT</b></span>
+  <span class="kk">K=<b id="r-k">-</b> <em>N=</em><b id="r-n">4</b></span>
+  <span>States <b id="r-exp">00</b><em>/</em><b id="r-tot">00</b></span>
+  <span class="wide"><b id="r-rate">0</b> <em>visits/s</em></span>
+  <span class="wide">Brazil · GMT−3 <b id="r-clock">--:--:--</b></span>
+</header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+  <div class="ident">
+    <p class="kicker">Engineer · researcher · Brazil</p>
+    <h1 class="serif">Gabriel<br>Arpini</h1>
+    <p class="bio">I like to solve engineering problems, and sometimes I write about them. The ring is Dijkstra's self-stabilizing token ring, running live in your browser.</p>
+    <div class="probe" aria-live="polite"><span class="lbl">probe</span><span id="probe">point at a module</span></div>
+  </div>
+
+  <div class="mach">
+    <figure class="pn mpn" aria-label="The four machines being checked">
+      <div class="h"><span>Machines</span><span id="mv-src">idle</span></div>
+      <svg id="msvg" role="img" aria-label="State diagrams of the four machines of the token ring, with the current state of each and the token moving between them"></svg>
+      <figcaption class="mcap"><b id="mv-st">----</b><span id="mv-tx">waiting for the checker</span></figcaption>
+    </figure>
+    <div class="log" id="log" aria-hidden="true"></div>
+  </div>
+
+  <aside class="hud" aria-label="Model checker readouts">
+    <div class="pn">
+      <div class="h"><span>Search</span><span id="h-phase">BFS</span></div>
+      <div class="big"><b class="serif" id="h-exp">0</b><span class="serif of">/ <i id="h-tot">0</i></span><span class="unit">states reached</span></div>
+      <div class="bar"><i id="h-bar"></i></div>
+      <dl class="kv">
+        <div><dt>frontier</dt><dd id="h-front">0</dd></div>
+        <div><dt>transitions</dt><dd id="h-fired">0</dd></div>
+        <div><dt>depth</dt><dd id="h-depth">0</dd></div>
+        <div><dt>one-token</dt><dd id="h-legit">0</dd></div>
+        <div><dt>dfs stack</dt><dd id="h-stack">0</dd></div>
+        <div><dt>now</dt><dd id="h-now">----</dd></div>
+      </dl>
+    </div>
+    <div class="pn">
+      <div class="h"><span>Invariants</span><span id="h-verdict">checking</span></div>
+      <ul class="inv" id="inv">
+        <li data-k="deadlock"><i></i><span>Deadlock-free</span><em>some machine can always move</em><b>-</b></li>
+        <li data-k="closure"><i></i><span>Closure</span><em>one token stays one token</em><b>-</b></li>
+        <li data-k="convergence"><i></i><span>Convergence</span><em>no livelock outside one-token states</em><b>-</b></li>
+      </ul>
+    </div>
+    <div class="pn cexpn">
+      <div class="h"><span>Counterexample</span><span id="h-cexn">none yet</span></div>
+      <ol class="cex" id="cex"></ol>
+      <div class="ctl">
+        <button type="button" data-k="2">Check K=2</button>
+        <button type="button" data-k="3">Check K=3</button>
+        <button type="button" data-k="0" class="auto" aria-pressed="true">Auto</button>
+      </div>
+    </div>
+  </aside>
+
+  <a class="cue" href="#notes"><span id="cue-n">0</span> notes docked <i>↓</i></a>
+</section>
+
+<section id="notes" class="notes" aria-labelledby="notes-h">
+  <header class="nh">
+    <h2 id="notes-h"><span class="path">/ring/docked</span> <span class="serif">Notes</span></h2>
+    <p>Each note docks at the module whose state is read from its own date and title. Point at an entry and its module lights.</p>
   </header>
-  <main>
-    <section id="about" class="about" tabindex="-1" data-opening="thermal" aria-labelledby="about-title">
-      <canvas id="opening-field" aria-hidden="true"></canvas>
-      <div class="about-intro">
-        <p class="about-byline">Gabriel Arpini</p>
-        <h1 id="about-title">I look things up.</h1>
-        <p class="about-copy">Sometimes I write about them.</p>
-      </div>
-    </section>
+  <ol class="entries" id="entries"></ol>
+</section>
 
-    <section id="language" class="reel language">
-      <div class="hold">
-        <div class="map"><canvas id="globe" role="img" aria-label="Earth and its Moon drawn as uniform points. The Moon is obscured when it passes behind Earth."></canvas></div>
-        <div class="language-copy">
-          <h2>Translate the Sorcery</h2>
-          <blockquote>
-            <p>“The limits of my language mean the limits of my <em>world.</em>”</p>
-            <footer><a href="https://www.gutenberg.org/files/5740/5740-pdf.pdf">Ludwig Wittgenstein · <i>Tractatus</i>, §5.6</a></footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
+<section class="legend" aria-labelledby="legend-h">
+  <header class="nh">
+    <h2 id="legend-h"><span class="path">/ring/spec</span> <span class="serif">Reading the ring</span></h2>
+    <p>Nothing here is decoration. The structure is the state space of a real protocol, and every light is a fact the checker established.</p>
+  </header>
+  <div class="lg">
+    <div><b><span id="lg-m">81</span> modules</b><p>Four machines on a ring, each holding a digit. Every module is one assignment of digits, etched as four slots on its wall: slot length is the digit.</p></div>
+    <div><b>Lit slots</b><p>A module lights when breadth-first search reaches it. Slots of machines that hold a privilege burn brighter. One bright slot means one token.</p></div>
+    <div><b>Beams</b><p>Transitions. When a machine fires, a beam runs from one state to the next, so the graph you see is the one that was explored.</p></div>
+    <div><b>White flash</b><p>An invariant broke. With K=2 the ring can pass tokens around forever without settling: the checker finds the cycle and replays it.</p></div>
+    <div><b>K=3</b><p>Dijkstra's fix: enough values per machine. All 81 states are explored and every invariant holds. Then it starts again.</p></div>
+    <div><b>Docked notes</b><p>Masts on the outer wall. Their position is computed from each post, so the ring changes when the writing does.</p></div>
+  </div>
+</section>
 
-    <section class="reel flight" id="flight" aria-labelledby="flight-title">
-      <div class="hold">
-        <div class="copper" aria-hidden="true"></div>
-        <div class="airframe" role="img" aria-label="Animated three-dimensional SR‑71 with external airflow over the airframe and a longitudinal propulsion cutaway."></div>
-        <div class="flight-shade" aria-hidden="true"></div>
-        <div class="flight-title">
-          <h2 id="flight-title" class="sr-only">SR‑71 Blackbird</h2>
-          <div class="label">Lockheed SR‑71</div>
-          <p id="flight-display" aria-hidden="true">Design<span>.</span></p>
-        </div>
-        <div class="flight-notes">
-          <ol aria-label="From airframe to engine">
-            <li data-flight-beat="0" data-active><h3>Airframe</h3><p>The airframe was designed around heat. Titanium held up to sustained Mach 3 flight.</p></li>
-            <li data-flight-beat="1"><h3>Airframe aerodynamics</h3><p>Follow the air around the nose, over the chines and wings, and into the wake.</p></li>
-            <li data-flight-beat="2"><h3>Airflow</h3><p>The compressor squeezes the core flow. The heated exhaust speeds through the nozzle.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="reel night" id="after-hours" aria-labelledby="night-title">
-      <div class="hold">
-        <canvas id="night-contours" aria-hidden="true"></canvas>
-        <div class="night-copy">
-          <div class="label">After hours</div>
-          <h2 id="night-title">Some blues<br><em>and a good coffee.</em></h2>
-        </div>
-        <figure class="hopper">
-          <div class="layers">
-            <img class="street" src="{{ '/assets/homepage/nighthawks.webp' | relative_url }}" width="1500" height="819" loading="lazy" decoding="async" alt="The lit windows of an all-night diner frame four figures on an otherwise empty city corner.">
-          </div>
-          <figcaption>
-            <a href="https://archive.artic.edu/hopper/artwork/111628">Edward Hopper · <i>Nighthawks</i>, 1942</a>
-            <span>A lit room. An empty street. We stay outside the glass.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="archive" id="writing" aria-labelledby="writing-title">
-      <header><h2 id="writing-title">Writing</h2><p>Notes on AI inference.</p></header>
-      <ol>
-        {% assign writing = site.posts | where_exp: 'post', 'post.hidden != true' %}
-        {% for post in writing %}
-          <li>
-            <a href="{{ post.url | relative_url }}">
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d %b %Y' }}</time>
-              <span>{{ post.title | escape }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ol>
-    </section>
-  </main>
+<footer class="foot">
+  <span>Gabriel Arpini · Brazil · GMT−3</span>
+  <span>All geometry, light and grain on this page are procedural.</span>
+</footer>
+</main>
 </body>
 </html>
