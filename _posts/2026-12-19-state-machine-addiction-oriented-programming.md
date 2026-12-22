@@ -1,17 +1,17 @@
 ---
-title: State Machine Addiction-Oriented Programming
-date: 2026-12-19 12:00:00 -0300
+title: State Machine Addiction-Oriented Programming (SMAOP)
+date: 2026-12-22 12:00:00 -0300
 categories: [LLM, Software Engineering]
 tags: [state machines, formal verification, coding agents, software testing]
 ---
 
-I've had a year-long obsession with verification and state machines lately. Well, I can stop any time I want, trust me. It all started with BDD (Behavior Driven Development) using Lauren Tan's Pstack skills. They have an insane depth of concepts condensed into workflows that encode techniques in an optimal way to improve code quality using formal verification and user behavior mapping.
+I've had a year-long obsession with verification and state machines. To be completely honest, I can stop any time I want, trust me. It all started with BDD (Behavior Driven Development) and Lauren Tan's Pstack skills. They have an insane depth of concepts condensed into workflows that encode techniques in an optimal way to improve code quality using formal verification and user behavior mapping.
 
-Some of you may know about this skill and the increasing interest in those techniques across the community and it's not random. Before LLMs, only real machine wizards were able to write them reliably. It takes an insane level of understanding to write this kind of mathematical representation of programs to validate them logically, but now we have models that are good enough to at least play with it and try to optimize overall code quality output. Languages like Bend2, TLA+, Lean 4 or Agda, while serving different purposes, let us formally specify or prove properties of programs.
+Some of you may know about this skill and the increasing interest in those techniques across the community and it's not random. Before LLMs, only real programming wizards were able to write them reliably. It takes an insane level of understanding to write this kind of mathematical representation of programs to validate them logically, but now we have models that are good enough to at least play with it and try to optimize overall code quality output. Languages like Bend2, TLA+, Lean 4 or Agda, while serving different purposes, let us formally specify or prove properties of programs.
 
 We are moving to a place where humans will not be involved in either code writing or code review. Agents are becoming the proxy between ideas and implementation, so how can we trust that they are following good engineering principles and not creating a huge maintenance mess?
 
-Here's some of the stuff I've been doing lately to try to build that trust in LLM-generated code. I've been experimenting with these concepts on real features in a system that I'm developing. 
+Here's some of the stuff I've been doing lately to try to build that trust in LLM-generated code. I've been experimenting with these concepts on real features in a system that I'm developing.
 
 ## Splitting judgment from determinism
 
